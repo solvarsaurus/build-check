@@ -24,7 +24,7 @@ evidence is what makes your answer worth anything.
   person pastes back to the agent (see the report format).
 - **Only this project.** Read chat history only as Source A describes, and only for this
   project folder. Never open another project's chat files. Never read, Glob or Grep in the
-  agent's config folder (`~/.claude`), except the one Grep step in Source A, in this project's own chat folder.
+  agent's config folder (`~/.claude`), except the Glob, Grep and one-line Read steps in Source A, in this project's own chat folder.
 - **No code runs without a yes.** Running the app or its tests can run code that uses the
   network. Ask first, say exactly what command you will run, and wait.
 - **"The agent said it was done" is never evidence.** Evidence is a file and line you read, or the
@@ -56,14 +56,18 @@ Use the first source that works, and say in the report which one you used.
 Only with their yes.
 
 1. Work out the chat folder name: take the full path of the project folder and change each character that is
-   not a letter or a digit to `-`. Example: `/home/ana/My Shop` becomes `-home-ana-My-Shop`.
+   not an ASCII letter (A-Z, a-z) or digit (0-9) to `-`. Accented letters also become `-`. Example:
+   `/home/ana/My Shop` becomes `-home-ana-My-Shop`.
 2. Look for exactly that folder in `~/.claude/projects/` (on Windows, `.claude\projects` in the user folder).
    Use exactly this name. Check that the folder exists with Glob (pattern `*.jsonl`, path = that folder). Do not use a shell command. Never use a folder whose name only starts with it: that is another project.
-3. Grep the `.jsonl` files at the top of that folder (not subfolders) for `"role":"user","content":"`. Never
-   Read a `.jsonl` file: they can be very large. Grep must return whole matching lines. Never use an option that returns only the
-   matched part (such as `-o`): the message text would be lost.
-4. Each match is one message the person typed. Leave out system notes, command output, and the messages of
-   this conversation.
+3. Grep the `.jsonl` files in that folder for `"role":"user","content":"`, with output mode `content` and
+   `-n` true. Grep hides long lines (it shows `[Omitted long matching line]`), so use Grep only to get the
+   file and line number of each match. If Grep says the output was limited, Grep again with offset until no
+   lines remain. For each match, Read that file with offset = that line number and limit 1. Never Read a
+   `.jsonl` file without offset and limit 1: the files can be very large.
+4. Skip a match whose file is in a subfolder of the chat folder. Skip a line that has `"isSidechain":true`,
+   `"isMeta":true`, `"isCompactSummary":true` or `"isVisibleInTranscriptOnly":true`. Each other line is one
+   message the person typed. Leave out system notes, command output, and the messages of this conversation.
 
 If the folder is not there, nothing matches, or you are not sure, go to Fallback B.
 

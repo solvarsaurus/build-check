@@ -26,13 +26,13 @@ Every claim carries evidence (a `file:line` it read) and a label: **Verified**, 
 
 build-check sends nothing to anyone new: no web calls, no uploads, no telemetry. What it reads goes only to the AI model your session already uses, like any file the agent reads.
 
-- **No network.** The plugin contains only text files. It has no program code to run.
-- **Read-only.** The skill can only read, search and list files. It does not change, create or
-  delete any file in your project.
+- **No network.** The plugin contains only text files and one icon. It has no program code to run.
+- **Read-only.** The skill pre-approves only reading, searching and listing files. It does not
+  change, create or delete any file in your project.
 - **Only this project.** It reads chat history only for the project folder you are in, and only
   after you say yes.
 - **Nothing runs without a yes.** It runs your tests only if you say yes, and tells you the exact
-  command first.
+  command first. Running your tests can run code that uses the network, so the skill asks first.
 
 An honest limit: a skill tells the agent what to do and what not to do. It is not a sandbox. The
 safety comes from these instructions, and from your agent asking you before it uses any tool the
@@ -84,13 +84,17 @@ flowchart LR
 Your chat history is stored on your disk, in one folder for each project. The skill works out the
 exact folder name for your project. It never uses a folder that only starts with the same name,
 because that is another project. In that folder it searches the chat files for the lines you
-typed. It does not open the files, because they can be very large. Each match is one message
+typed. It reads only the matching lines, because the files can be very large. Each match is one message
 from you. It leaves out system notes and command output.
 
 Known losses:
 
 - **Messages with an image are missed.** The search matches plain text messages only.
 - **Very long pastes may be cut off.** You may need to correct the list at the confirm step.
+- **A moved settings folder hides your chats.** If you moved your agent's settings folder (`~/.claude`), the skill
+  does not find your chat history; it uses your docs.
+- **Very long project paths can hide your chats.** Your agent shortens the chat folder name of a very
+  long project path. The skill may not find that chat folder.
 - **The guard for neighbour projects is an instruction, not code.** The agent follows it, but
   nothing enforces it. You see the list before the skill uses it, so check that every item is
   yours.
@@ -116,8 +120,8 @@ rules keep each claim checkable, but wording and the order of findings can chang
 
 ## See also
 
-build-check Turbo: a longer version that reads your chat history with a script and can run
-your tests, if you say yes. https://github.com/solvarsaurus/build-check-turbo
+build-check Turbo: a longer version. It uses a tested script that reads your whole chat history,
+with paging, long messages and a moved settings folder. https://github.com/solvarsaurus/build-check-turbo
 
 ## License
 
