@@ -31,7 +31,8 @@ build-check sends nothing to anyone new: no web calls, no uploads, no telemetry.
   delete any file in your project.
 - **Only this project.** It reads chat history only for the project folder you are in, and only
   after you say yes.
-- **Nothing runs without a yes.** It does not run your app or its tests.
+- **Nothing runs without a yes.** It runs your tests only if you say yes, and tells you the exact
+  command first.
 
 An honest limit: a skill tells the agent what to do and what not to do. It is not a sandbox. The
 safety comes from these instructions, and from your agent asking you before it uses any tool the

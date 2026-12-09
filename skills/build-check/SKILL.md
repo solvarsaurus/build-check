@@ -58,9 +58,10 @@ Only with their yes.
 1. Work out the chat folder name: take the full path of the project folder and change each character that is
    not a letter or a digit to `-`. Example: `/home/ana/My Shop` becomes `-home-ana-My-Shop`.
 2. Look for exactly that folder in `~/.claude/projects/` (on Windows, `.claude\projects` in the user folder).
-   Use exactly this name. Never use a folder whose name only starts with it: that is another project.
+   Use exactly this name. Check that the folder exists with Glob (pattern `*.jsonl`, path = that folder). Do not use a shell command. Never use a folder whose name only starts with it: that is another project.
 3. Grep the `.jsonl` files at the top of that folder (not subfolders) for `"role":"user","content":"`. Never
-   Read a `.jsonl` file: they can be very large.
+   Read a `.jsonl` file: they can be very large. Grep must return whole matching lines. Never use an option that returns only the
+   matched part (such as `-o`): the message text would be lost.
 4. Each match is one message the person typed. Leave out system notes, command output, and the messages of
    this conversation.
 
