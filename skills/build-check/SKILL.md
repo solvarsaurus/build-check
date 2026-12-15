@@ -188,13 +188,13 @@ complexity, not with small tidy-ups.
 Only if the person says yes. If the project has tests, find the command and what it runs before
 you ask: the `test` script in `package.json`, the pytest settings (`pytest.ini`,
 `pyproject.toml`, `setup.cfg`, `conftest.py`), or a `Makefile` target. Read them. Then tell the
-person, in 2-3 lines:
+person, in 2-3 lines, every time before a run, also when they said yes before you asked:
 
 - the exact command, and what it runs (for example: "`npm test` runs `jest --coverage`");
 - that the tests can create or change files in the project (cache folders, coverage reports, a
   test database) and can use the network.
 
-Ask. Run it only after a yes, and report the real output. A failing test is a bug finding with
+Ask, unless they already said yes. Run it only after a yes, and report the real output. A failing test is a bug finding with
 Verified evidence. If they say no, list what running would have checked under
 "What I could not check".
 
