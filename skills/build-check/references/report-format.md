@@ -11,7 +11,8 @@ grade (A-D) in one sentence. Say which source the request list came from (chat h
 documents, or the person). End with this key, as it is:
 
 > Key: **Verified** = I saw it in the code or in test output. **Inferred** = it follows from what
-> I saw, but I did not see it directly. **Unknown** = I could not check. Bug severity: **High** =
+> I saw, but I did not see it directly. **Unknown** = I could not check. Bug severity:
+> **Critical** = loses or leaks data or money, or lets the wrong person in; **High** =
 > a main feature gives wrong results; **Medium** = wrong results in a less common case; **Low** =
 > a small wrong result you can work around. Code-health win: **Big**, **Medium**, **Small**.
 
@@ -62,7 +63,8 @@ From your chat history I found 5 requests: 3 Done, 0 Partly done, 1 Not done, 1 
 worked out in three places.
 
 > Key: **Verified** = I saw it in the code or in test output. **Inferred** = it follows from what
-> I saw, but I did not see it directly. **Unknown** = I could not check. Bug severity: **High** =
+> I saw, but I did not see it directly. **Unknown** = I could not check. Bug severity:
+> **Critical** = loses or leaks data or money, or lets the wrong person in; **High** =
 > a main feature gives wrong results; **Medium** = wrong results in a less common case; **Low** =
 > a small wrong result you can work around. Code-health win: **Big**, **Medium**, **Small**.
 

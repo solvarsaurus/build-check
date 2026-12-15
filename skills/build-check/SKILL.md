@@ -28,6 +28,9 @@ the files in it. If the person names a different folder, ask before you use it.
 - **Send nothing to anyone new.** No web tools, no network commands, no installs, no uploads,
   never push to git, no issue posts. What you read goes only to the model of this session. If a
   check would need the network, mark it "Cannot tell".
+- **Look with Read, Grep and Glob only.** Never use a shell command (`ls`, `cat`, `find`, `wc`)
+  to list, read or measure files. If Glob and Grep do not find a file, say so in the report; do
+  not look again another way.
 - **Read-only.** Do not edit, create, move or delete any file. The only exception is Step 5: tests
   can write files, so the person hears that before they say yes. Fixes are prompts the person
   pastes back to the agent (see the report format).
@@ -83,7 +86,7 @@ Fallback B and add its requests. Mark each request with its source.
 
 ### Source A: chat history (removable section: start)
 
-Only with their yes. Use only Glob, Grep and Read, never a shell command.
+Only with their yes.
 
 1. **Folder name.** Take the full path of the project folder and change each character that is
    not an ASCII letter (A-Z, a-z) or digit (0-9) to `-`. Accented letters also become `-`.
