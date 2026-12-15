@@ -39,8 +39,8 @@ the files in it. If the person names a different folder, ask before you use it.
   agent's config folder (`~/.claude`, or the folder that `CLAUDE_CONFIG_DIR` names), except the
   steps in Source A, in this project's own chat folder.
 - **No code runs without a yes and a warning.** Running the app or its tests can run code that uses
-  the network or writes files. Before every run, write the warning in Step 5, then get a yes. A yes
-  given earlier does not replace the warning.
+  the network or writes files. The Step 0 message carries the warning; Step 5 names the command.
+  Run nothing without a yes.
 - **"The agent said it was done" is never evidence.** Evidence is a file and line you read, or the
   output of a command the person agreed to run.
 - **Labels on every claim:** **Verified** (you saw it: file:line or command output),
@@ -69,8 +69,10 @@ Tell the person, in 3-4 lines:
 - you will read the code in this folder and, if they agree, this project's chat history with
   the agent, to list what they asked for;
 - you send nothing to anyone new (no web calls, uploads or telemetry): what you read goes only to
-  the AI model this session already uses, like any file the agent reads; you change no files
-  (only tests can, and you run them only after asking);
+  the AI model this session already uses, like any file the agent reads; you change no files;
+- this fixed line, word for word: "If I run your tests (only with your yes), they can create or
+  change files in this project, such as cache folders, reports or a test database, and they can
+  use the network. Before I run them, I name the command and what it runs.";
 - at the end they get a report with a fix prompt for each problem.
 
 End the message with this line, where the date is today and the six characters are random
@@ -190,11 +192,9 @@ If the project has tests, do these four actions in order:
 
 1. **Find the command.** Read the `test` script in `package.json`, the pytest settings
    (`pytest.ini`, `pyproject.toml`, `setup.cfg`, `conftest.py`), or the `Makefile` target.
-2. **Write the warning.** Send the person a message with these lines, in your own words. Do this
-   every time, also when they said yes before you asked. A yes is consent, not the warning.
-   - the exact command, and what it runs (for example: "`make test` runs `python3 -m unittest`");
-   - that the tests can create or change files in the project (cache folders, coverage reports, a
-     test database) and can use the network.
+2. **Name the command.** Write the exact command and what it runs, for example: "`make test`
+   runs `python3 -m unittest`". Do this every time, also when they said yes before you asked.
+   The Step 0 message already warned that tests can change files and use the network.
 3. **Get a yes.** Ask, unless they already said yes. If they say no, list what running would have
    checked under "What I could not check", and stop here.
 4. **Run it**, only after steps 2 and 3, and report the real output. A failing test is a bug
