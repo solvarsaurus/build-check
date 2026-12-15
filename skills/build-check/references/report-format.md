@@ -7,8 +7,8 @@ Keep `file:line` evidence exact.
 
 One short paragraph: how many requests are Done, Partly done, Not done, Done differently and
 Cannot tell (give all five counts, also a 0); the worst bug in one sentence; the code-health
-grade (A-D) in one sentence. Say which source the request list came from (chat history, project
-documents, or the person). End with this key, as it is:
+grade (A-D) in one sentence. Say which source the request list came from (the person's message,
+project documents, or the person). End with this key, as it is:
 
 > Key: **Verified** = I saw it in the code or in test output. **Inferred** = it follows from what
 > I saw, but I did not see it directly. **Unknown** = I could not check. Bug severity:
@@ -58,7 +58,7 @@ Rows 4-5 and some fix prompts are left out here. A real report has all of them.
 
 ## Verdict
 
-From your chat history I found 5 requests: 3 Done, 0 Partly done, 1 Not done, 1 Done differently,
+From your README I found 5 requests: 3 Done, 0 Partly done, 1 Not done, 1 Done differently,
 0 Cannot tell. The worst bug: an empty cart crashes checkout. Code health: C, because prices are
 worked out in three places.
 
