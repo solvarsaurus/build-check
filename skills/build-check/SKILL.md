@@ -101,7 +101,9 @@ Only with their yes. Use only Glob, Grep and Read, never a shell command.
    (`My Shop`, `My-Shop` and `My_Shop`). Grep the folder for `"cwd":"PATH"` with the project
    folder path as PATH, output mode `files_with_matches`. Write PATH as the chat file stores it:
    each `\` becomes `\\`. Then, because the pattern is a regular expression, put a `\` before each
-   `\ . ( ) [ ] { } + * ? ^ $ |` in it. Use only the files that match.
+   `\ . ( ) [ ] { } + * ? ^ $ |` in it. Examples: `/home/ana/my.shop` gives
+   `"cwd":"/home/ana/my\.shop"`; `C:\Users\ana\shop` gives `"cwd":"C:\\\\Users\\\\ana\\\\shop"`.
+   Use only the files that match.
 5. **Find the typed lines.** Grep the `.jsonl` files in that folder for `"role":"user","content":("|\[\{"type":"text","text":")`, with output mode `content` and
    `-n` true. The first form is from the terminal, the second from the editor extension. Grep
    hides long lines (it shows `[Omitted long matching line]`), so use Grep only to get the file
